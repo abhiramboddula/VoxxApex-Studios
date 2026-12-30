@@ -1,0 +1,29 @@
+/* 3D effects layered on top of styles.css. Remove this file and three-d.js to return to the flat site. */
+#space{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--gradient);transform-origin:0 0;transform:scaleX(0);z-index:30}
+main{overflow-x:clip}
+.hero-visual{perspective:1100px}
+.stage{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;transition:transform .2s ease-out}
+.orbit{width:min(430px,100%);height:auto;aspect-ratio:1;border-color:rgba(112,142,232,.45)}
+.orbit::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:#5c9cff;box-shadow:0 0 16px #438aff}
+.orbit-a{animation:oa 12s linear infinite}.orbit-b{animation:ob 18s linear infinite}
+@keyframes oa{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes ob{from{transform:rotateX(68deg) rotateY(38deg) rotateZ(360deg)}to{transform:rotateX(68deg) rotateY(38deg) rotateZ(0)}}
+.hero-logo-card{transform:translateZ(60px);animation:float 6s ease-in-out infinite}
+.chip-top{transform:translateZ(120px)}.chip-bottom{transform:translateZ(100px)}
+.floating-chip{animation:float 5s ease-in-out infinite}.chip-bottom{animation-delay:-2.5s}
+@keyframes float{50%{translate:0 -12px}}
+.service-card,.product-card{position:relative;box-shadow:0 22px 40px rgba(0,0,0,.28)}
+.service-card{transform-style:preserve-3d}.service-card>:not(.glare):not(.cta-symbol){transform:translateZ(28px)}.service-cta{transform-style:flat}
+.tilt{will-change:transform;transition:transform .18s ease-out,border-color .25s}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.14),transparent 55%)}.tilt:hover>.glare{opacity:1}
+.product-art{perspective:900px}
+.mini-window{transform:rotateY(-20deg) rotateX(12deg);transition:transform .5s;box-shadow:24px 28px 40px rgba(0,0,0,.45)}
+.retail-panel{transform:rotateY(20deg) rotateX(12deg);transition:transform .5s;box-shadow:-24px 28px 40px rgba(0,0,0,.45)}
+.product-card:hover .mini-window,.product-card:hover .retail-panel{transform:scale(1.05)}
+.button-primary{box-shadow:0 6px 0 #31228f,0 16px 30px rgba(65,74,223,.35)}.button-primary:active{transform:translateY(4px);box-shadow:0 2px 0 #31228f}
+.steps{perspective:1000px}.step{transition:transform .3s,background .3s}.step:hover{transform:translateZ(30px) rotateX(5deg);background:rgba(28,45,100,.45)}
+@media(max-width:800px){.chip-top{transform:translateZ(70px)}.chip-bottom{transform:translateZ(70px)}}
+@media(prefers-reduced-motion:reduce){.orbit,.floating-chip,.hero-logo-card{animation:none}.tilt,.stage{transition:none}}
+html{overflow-x:clip}
+.ambient-one{right:0}.ambient-two{left:0}
